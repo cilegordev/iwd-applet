@@ -13,7 +13,7 @@ static const char *signal_level(int dbm)
   return "weak";
 }
 
-/* Signal icon. Secured networks use the "-secure-symbolic" variant when the theme has it;
+/* Signal icon. Secured networks use the "-secure-symbolic" variant when the theme has it,
  * otherwise this falls back to the plain icon and sets *text_lock to TRUE so the caller
  * can add a text marker instead. */
 static char *signal_icon(int dbm, gboolean secure, gboolean *text_lock)
@@ -536,7 +536,7 @@ typedef struct {
 } PopupPos;
 
 /* Positioning rules:
- *  - The menu's left edge lines up with the click; if it does not fit on the right side of the
+ *  - The menu's left edge lines up with the click, if it does not fit on the right side of the
  *    screen it is slid to the left (not flipped), so it looks like a native panel menu.
  *  - If the click happened on a panel (outside the workarea), attach the menu to the panel edge:
  *    a bottom panel makes the menu grow upward, a top panel makes it grow downward.
@@ -631,7 +631,7 @@ void menu_reposition(GtkWidget *menu)
 
   gtk_menu_reposition(GTK_MENU(menu));
   gtk_widget_queue_resize(menu);
-  /* GTK clamps with the menu's previous allocation; once the new size has been allocated, place
-   * it once more so the final position is exact. */
+  // GTK clamps with the menu's previous allocation, once the new size has been allocated, place
+  // it once more so the final position is exact.
   g_idle_add_full(G_PRIORITY_LOW, reposition_idle, g_object_ref(menu), NULL);
 }

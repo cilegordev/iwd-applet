@@ -2,7 +2,7 @@
  *   left click  -> Activate -> network menu (our own GtkMenu)
  *   right click -> small dbusmenu (About / Quit) exported through the Menu property
  * ItemIsMenu=false so that hosts call Activate on left click.
- * Note: some trays never call ContextMenu; on right click they only show the item's
+ * Note: some trays never call ContextMenu, on right click they only show the item's
  * dbusmenu (or the panel plugin's own menu if the item has no dbusmenu). */
 #include "config.h"
 #include "tray.h"
@@ -69,7 +69,7 @@ static void emit(Tray *t, const char *signal, GVariant *params)
 /* ---------- properties & methods ---------- */
 
 /* Use a brand-new GtkMenu every time the menu is opened. A GtkMenu keeps its previous allocation
- * after it was closed, and GTK uses that stale size to position the next popup; after the content
+ * after it was closed, and GTK uses that stale size to position the next popup, after the content
  * shrank (for example when Wi-Fi was switched off) the menu would end up in the wrong place. */
 static void reset_main_menu(Tray *t)
 {
@@ -151,7 +151,7 @@ static void on_watcher_appeared(GDBusConnection *c, const gchar *name, const gch
 
 static void on_watcher_vanished(GDBusConnection *c, const gchar *name, gpointer data)
 {
-  /* No tray host available; we register again automatically when a watcher appears. */
+  // No tray host available, we register again automatically when a watcher appears.
 }
 
 static void on_bus_acquired(GDBusConnection *c, const gchar *name, gpointer data)
@@ -233,8 +233,8 @@ void tray_update(Tray *t)
     emit(t, "NewToolTip", NULL);
   }
 
-  /* Keep an open menu current (e.g. after "Rescan"). Nothing happens if nothing visible changed;
-   * if the menu got a different size, grow or shrink it in place. */
+  // Keep an open menu current (e.g. after "Rescan"). Nothing happens if nothing visible changed,
+  // if the menu got a different size, grow or shrink it in place.
   if (gtk_widget_get_visible(t->main_menu) &&
       menu_build_main(t->main_menu, t->client, FALSE, TRUE))
     menu_reposition(t->main_menu);

@@ -21,7 +21,7 @@ static void popup(Tray *t, GtkWidget *menu, guint button, guint32 time)
 }
 
 /* Use a brand-new GtkMenu every time the menu is opened. A GtkMenu keeps its previous allocation
- * after it was closed, and GTK uses that stale size to position the next popup; after the content
+ * after it was closed, and GTK uses that stale size to position the next popup, after the content
  * shrank (for example when Wi-Fi was switched off) the menu would end up in the wrong place. */
 static void reset_main_menu(Tray *t)
 {
@@ -74,8 +74,8 @@ void tray_update(Tray *t)
   g_free(icon);
   g_free(title);
 
-  /* Keep an open menu current (e.g. after "Rescan"). Nothing happens if nothing visible changed;
-   * if the menu got a different size, grow or shrink it in place. */
+  // Keep an open menu current (e.g. after "Rescan"). Nothing happens if nothing visible changed,
+  // if the menu got a different size, grow or shrink it in place.
   if (gtk_widget_get_visible(t->main_menu) &&
       menu_build_main(t->main_menu, t->client, FALSE, TRUE))
     menu_reposition(t->main_menu);
