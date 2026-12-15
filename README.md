@@ -4,7 +4,7 @@ A small Wi-Fi tray applet for [iwd](https://iwd.wiki.kernel.org/), written in C 
 It talks to iwd over D-Bus and lets you pick a network, enter passwords, and manage saved
 networks straight from the system tray.
 
-> **Status:** stable. Version 0.2.2 is ready for daily use; see [Known limitations](#known-limitations) for what is not implemented yet.
+> **Status:** stable. Version 0.2.2 is ready for daily use, see [Known limitations](#known-limitations) for what is not implemented yet.
 
 ## Features
 
@@ -63,20 +63,22 @@ Build options:
 |---|---|---|---|
 | `-Dtray` | `sni`, `appindicator`, `statusicon` | `sni` | Tray backend, see below |
 | `-Dnotify` | `auto`, `enabled`, `disabled` | `auto` | Desktop notifications via libnotify |
-| `-Dtui` | `auto`, `enabled`, `disabled` | `auto` | Build `iwtui` (needs ncursesw); skipped automatically if ncursesw is missing |
+| `-Dtui` | `auto`, `enabled`, `disabled` | `auto` | Build `iwtui` (needs ncursesw) skipped automatically if ncursesw is missing |
 
 ## iwtui
 
 `iwtui` is a text-mode interface for iwd. It runs in any terminal, including a plain console
-without a graphical session, and does not need GTK. It has a black background and three entries:
+without a graphical session, and does not need GTK. It has a black background and four entries:
 
-1. **Connect to a Wi-Fi network**: shows the networks found; pick one and, if it needs a password,
-   type it right there
-2. **Turn Wi-Fi on / off**
-3. **Exit**
+1. **Connect to a Wi-Fi network**: shows the networks found, pick one and, if it needs a password,
+   type it right there (at least 8 characters)
+2. **Forget a saved network**: lists every saved network, including ones that are out of range, and
+   removes the one you pick after a confirmation
+3. **Turn Wi-Fi on / off**
+4. **Exit**
 
 Keys: `Up`/`Down` (or `j`/`k`) select, `Enter` confirms, `Esc` goes back, `r` rescans in the network
-list, `Tab` shows or hides the password while typing, `q` exits.
+list, `Tab` shows or hides the password while typing, `y`/`n` answer the confirmation, `q` exits.
 
 To ask for a password, `iwtui` registers itself as iwd's agent. If another program has already
 registered an agent (for example the tray applet), `iwtui` can still connect to open and saved
@@ -109,7 +111,7 @@ icons is up to the tray and cannot be changed by the applet.
 ## Known limitations
 
 - Not implemented yet: 802.1x / EAP, hidden networks in `iwtui`, sharing a network as a QR code, access point mode.
-- While you are connected, iwd does not scan periodically, so the list can be stale; use
+- While you are connected, iwd does not scan periodically, so the list can be stale, use
   **Rescan** to refresh it.
 - **Forget Network** only lists saved networks that are currently in range.
 - Menu placement was verified on X11 only.
